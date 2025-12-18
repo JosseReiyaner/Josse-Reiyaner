@@ -1,0 +1,325 @@
+import { useState, useRef, useEffect } from "react";
+import { FileText, Calendar, MessageSquare, Database, Headphones } from "lucide-react";
+import PageNavigation from "@/components/portfolio/PageNavigation";
+import HeroPage from "@/components/portfolio/HeroPage";
+import AboutPage from "@/components/portfolio/AboutPage";
+import ServicesOverviewPage from "@/components/portfolio/ServicesOverviewPage";
+import ServiceDetailPage from "@/components/portfolio/ServiceDetailPage";
+import ToolsPage from "@/components/portfolio/ToolsPage";
+import ProjectPage from "@/components/portfolio/ProjectPage";
+import ContactPage from "@/components/portfolio/ContactPage";
+
+const Index = () => {
+  const [currentPage, setCurrentPage] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const pageLabels = [
+    "Home",
+    "About Me",
+    "Services",
+    "Admin Support",
+    "Calendar & Email",
+    "Social Media",
+    "Data & Research",
+    "Customer Support",
+    "Tools",
+    "Project 1",
+    "Project 2",
+    "Project 3",
+    "Contact"
+  ];
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    if (containerRef.current) {
+      containerRef.current.scrollTo({
+        left: page * window.innerWidth,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const pageWidth = window.innerWidth;
+      const newPage = Math.round(scrollLeft / pageWidth);
+      if (newPage !== currentPage) {
+        setCurrentPage(newPage);
+      }
+    };
+
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [currentPage]);
+
+  // Service detail pages data
+  const services = [
+    {
+      icon: FileText,
+      title: "Administrative Support",
+      subtitle: "Service Details",
+      description: "Comprehensive administrative assistance to keep your business running smoothly. From document management to scheduling, I handle the details so you can focus on growth.",
+      features: [
+        "Document creation and formatting",
+        "File organization and management",
+        "Travel arrangements and booking",
+        "Meeting coordination and minutes",
+        "Invoice processing and tracking",
+        "Database management and updates"
+      ],
+      tools: ["Microsoft Office", "Google Workspace", "Notion", "Airtable", "Dropbox", "DocuSign"],
+      results: [
+        { metric: "Tasks Completed", value: "500+" },
+        { metric: "Time Saved", value: "20hrs/wk" },
+        { metric: "Accuracy Rate", value: "99.5%" },
+        { metric: "Client Rating", value: "5.0" }
+      ]
+    },
+    {
+      icon: Calendar,
+      title: "Calendar & Email Management",
+      subtitle: "Service Details",
+      description: "Master your inbox and calendar with professional management. I ensure you never miss an important meeting or email while filtering out the noise.",
+      features: [
+        "Inbox zero management",
+        "Email drafting and responses",
+        "Calendar scheduling and reminders",
+        "Appointment booking",
+        "Meeting preparation materials",
+        "Follow-up coordination"
+      ],
+      tools: ["Gmail", "Outlook", "Calendly", "Google Calendar", "Zoom", "Microsoft Teams"],
+      results: [
+        { metric: "Emails Managed", value: "5K+/mo" },
+        { metric: "Response Time", value: "<2hrs" },
+        { metric: "Meetings Scheduled", value: "200+/mo" },
+        { metric: "Inbox Reduction", value: "80%" }
+      ]
+    },
+    {
+      icon: MessageSquare,
+      title: "Social Media Management",
+      subtitle: "Service Details",
+      description: "Build your brand presence with strategic social media management. From content creation to community engagement, I help you connect with your audience.",
+      features: [
+        "Content calendar creation",
+        "Post design and copywriting",
+        "Scheduling and publishing",
+        "Community engagement",
+        "Analytics and reporting",
+        "Competitor analysis"
+      ],
+      tools: ["Hootsuite", "Buffer", "Canva", "Later", "Meta Business Suite", "TikTok Business"],
+      results: [
+        { metric: "Posts Created", value: "100+/mo" },
+        { metric: "Engagement Rate", value: "+150%" },
+        { metric: "Follower Growth", value: "+40%" },
+        { metric: "Reach Increase", value: "3x" }
+      ]
+    },
+    {
+      icon: Database,
+      title: "Data Entry & Research",
+      subtitle: "Service Details",
+      description: "Accurate data management and thorough research services. I ensure your data is organized, up-to-date, and your research is comprehensive and actionable.",
+      features: [
+        "Data entry and validation",
+        "Database cleanup and updates",
+        "Market research",
+        "Competitor analysis",
+        "Lead generation",
+        "Report compilation"
+      ],
+      tools: ["Excel", "Google Sheets", "Airtable", "HubSpot", "LinkedIn Sales Navigator", "SurveyMonkey"],
+      results: [
+        { metric: "Records Processed", value: "10K+" },
+        { metric: "Accuracy Rate", value: "99.8%" },
+        { metric: "Research Reports", value: "50+" },
+        { metric: "Leads Generated", value: "2K+" }
+      ]
+    },
+    {
+      icon: Headphones,
+      title: "Customer Support",
+      subtitle: "Service Details",
+      description: "Deliver exceptional customer experiences with professional support. I handle inquiries, resolve issues, and maintain positive relationships with your clients.",
+      features: [
+        "Email support management",
+        "Live chat handling",
+        "Ticket resolution",
+        "FAQ creation and updates",
+        "Customer feedback collection",
+        "Escalation management"
+      ],
+      tools: ["Zendesk", "Intercom", "Freshdesk", "HubSpot", "Slack", "Discord"],
+      results: [
+        { metric: "Tickets Resolved", value: "1K+/mo" },
+        { metric: "Response Time", value: "<1hr" },
+        { metric: "Satisfaction Rate", value: "98%" },
+        { metric: "First Contact Resolution", value: "85%" }
+      ]
+    }
+  ];
+
+  // Projects data
+  const projects = [
+    {
+      projectNumber: 1,
+      title: "E-Commerce Operations Overhaul",
+      client: "Fashion Boutique Online",
+      industry: "E-Commerce / Retail",
+      duration: "6 months",
+      description: "Complete operational transformation for a growing online fashion retailer. Implemented streamlined processes for order management, customer service, and inventory tracking.",
+      tasks: [
+        "Managed 200+ customer inquiries daily",
+        "Processed and tracked 500+ orders weekly",
+        "Created social media content calendar",
+        "Developed SOPs for customer service",
+        "Coordinated with suppliers and logistics",
+        "Generated weekly performance reports"
+      ],
+      tools: ["Shopify", "Zendesk", "Hootsuite", "Canva", "Google Sheets", "Trello"],
+      results: [
+        { metric: "Customer Satisfaction", value: "95%" },
+        { metric: "Response Time", value: "-60%" },
+        { metric: "Order Accuracy", value: "99.5%" },
+        { metric: "Social Engagement", value: "+200%" }
+      ],
+      testimonial: "Josse transformed our chaotic operations into a well-oiled machine. Our customer satisfaction scores have never been higher!"
+    },
+    {
+      projectNumber: 2,
+      title: "Executive Assistant to Tech Founder",
+      client: "SaaS Startup CEO",
+      industry: "Technology / SaaS",
+      duration: "Ongoing (12+ months)",
+      description: "Providing comprehensive executive support to a busy tech founder, managing their calendar, communications, and special projects while they focus on scaling their company.",
+      tasks: [
+        "Managed complex calendar across time zones",
+        "Screened and prioritized 100+ emails daily",
+        "Prepared investor meeting materials",
+        "Coordinated team meetings and offsites",
+        "Handled travel arrangements globally",
+        "Managed personal and business tasks"
+      ],
+      tools: ["Google Workspace", "Notion", "Calendly", "Zoom", "Slack", "Asana"],
+      results: [
+        { metric: "Time Saved", value: "25hrs/wk" },
+        { metric: "Inbox Managed", value: "3K+/mo" },
+        { metric: "Meetings Scheduled", value: "150+/mo" },
+        { metric: "Projects Completed", value: "40+" }
+      ],
+      testimonial: "Having Josse as my virtual assistant is like having a superpower. She anticipates my needs before I even know them."
+    },
+    {
+      projectNumber: 3,
+      title: "Real Estate Marketing Campaign",
+      client: "Luxury Properties Group",
+      industry: "Real Estate",
+      duration: "4 months",
+      description: "Executed a comprehensive digital marketing campaign for a luxury real estate firm, including social media management, lead generation, and client communication.",
+      tasks: [
+        "Created property listing content",
+        "Managed social media across 4 platforms",
+        "Responded to 50+ inquiries daily",
+        "Scheduled property viewings",
+        "Maintained CRM database",
+        "Generated market research reports"
+      ],
+      tools: ["Canva", "Buffer", "HubSpot", "Calendly", "Mailchimp", "Google Analytics"],
+      results: [
+        { metric: "Leads Generated", value: "500+" },
+        { metric: "Social Reach", value: "250K" },
+        { metric: "Viewings Booked", value: "120+" },
+        { metric: "Conversion Rate", value: "12%" }
+      ],
+      testimonial: "The campaign Josse ran exceeded all our expectations. Her attention to detail and creativity really set our listings apart."
+    }
+  ];
+
+  const totalPages = 13;
+
+  return (
+    <div className="h-screen overflow-hidden bg-background">
+      {/* Navigation Dots */}
+      <PageNavigation 
+        currentPage={currentPage} 
+        totalPages={totalPages} 
+        onPageChange={handlePageChange}
+        pageLabels={pageLabels}
+      />
+      
+      {/* Horizontal Scroll Container */}
+      <div 
+        ref={containerRef}
+        className="h-full flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+      >
+        {/* Page 1: Hero */}
+        <div className="snap-center">
+          <HeroPage onNavigate={handlePageChange} />
+        </div>
+        
+        {/* Page 2: About */}
+        <div className="snap-center">
+          <AboutPage />
+        </div>
+        
+        {/* Page 3: Services Overview */}
+        <div className="snap-center">
+          <ServicesOverviewPage onNavigate={handlePageChange} />
+        </div>
+        
+        {/* Pages 4-8: Service Details */}
+        {services.map((service, index) => (
+          <div key={index} className="snap-center">
+            <ServiceDetailPage {...service} />
+          </div>
+        ))}
+        
+        {/* Page 9: Tools */}
+        <div className="snap-center">
+          <ToolsPage />
+        </div>
+        
+        {/* Pages 10-12: Projects */}
+        {projects.map((project, index) => (
+          <div key={index} className="snap-center">
+            <ProjectPage {...project} />
+          </div>
+        ))}
+        
+        {/* Page 13: Contact */}
+        <div className="snap-center">
+          <ContactPage />
+        </div>
+      </div>
+      
+      {/* Page Counter */}
+      <div className="fixed bottom-8 left-8 z-50">
+        <div className="bg-card/80 backdrop-blur-sm border border-border rounded-full px-4 py-2">
+          <span className="text-sm font-medium">
+            <span className="text-primary">{String(currentPage + 1).padStart(2, "0")}</span>
+            <span className="text-muted-foreground"> / {totalPages}</span>
+          </span>
+        </div>
+      </div>
+      
+      {/* Scroll Hint */}
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 animate-pulse">
+        <div className="flex items-center gap-2 text-muted-foreground text-sm">
+          <span>Scroll or use navigation</span>
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
